@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore technical portfolio projects developed by Nivedya PS covering instrumentation, CAD design, and web programming.">
+    <title>Projects Portfolio | Nivedya PS</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --primary-color: #8B1E2E;
+            --secondary-color: #2D3748;
+            --accent-color: #D4AF37;
+            --bg-light: #F7FAFC;
+            --text-main: #1A202C;
+            --text-muted: #4A5568;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+        }
+
+        /* Accessibility Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px;
+            z-index: 1000;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid var(--accent-color);
+        }
+
+        /* Sticky Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a:focus {
+            color: var(--primary-color);
+            background-color: rgba(139, 30, 46, 0.1);
+            outline: 2px dashed var(--primary-color);
+        }
+        .nav-links a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Project Layout Using Flexbox Wrap to Mimic Grid */
+        .projects-wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .page-title {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+        .flex-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: flex-start;
+        }
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            width: calc(33.333% - 20px); /* 3 columns minus fractional gap footprint */
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-body h2 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        .card-body p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        .tags-container {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .tags-container span {
+            background-color: rgba(139, 30, 46, 0.08);
+            color: var(--primary-color);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+        .case-study-btn {
+            display: block;
+            text-align: center;
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .case-study-btn:hover, .case-study-btn:focus {
+            background-color: var(--primary-color);
+            color: white;
+            outline: 3px solid var(--accent-color);
+        }
+
+        /* Fixed Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.2s;
+            z-index: 99;
+        }
+        .back-to-top:hover, .back-to-top:focus {
+            background-color: var(--primary-color);
+            transform: scale(1.1);
+            outline: 3px solid var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 15px;
+        }
+        .footer-links a {
+            color: #CBD5E0;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .footer-links a:hover, .footer-links a:focus {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .project-card {
+                width: calc(50% - 15px);
+            }
+        }
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .project-card {
+                width: 100%;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Nivedya PS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" class="projects-wrapper">
+        <h1 class="page-title">Technical Projects</h1>
+        <p class="page-subtitle">A compilation of my academic research, mechanical designs, and computational web development pipelines.</p>
+        
+        <div class="flex-grid">
+
+            <article class="project-card">
+                <img src="https://picsum.photos/id/367/400/250" alt="Detailed render of an engineering valve coupling">
+                <div class="card-body">
+                    <h2>Automated Flow Controller</h2>
+                    <p>Designed complex physical blueprints for high-pressure pneumatic process systems, complete with stress distribution simulations and valve optimization profiling.</p>
+                    <div class="tags-container">
+                        <span>SolidWorks</span>
+                        <span>CAD Modeling</span>
+                        <span>Fluidics</span>
+                    </div>
+                    <a href="#" class="case-study-btn">View Case Study</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="https://picsum.photos/id/2/400/250" alt="Telemetry charting layout displaying real-time responsive analytics">
+                <div class="card-body">
+                    <h2>IoT SCADA Dashboard</h2>
+                    <p>Built a responsive dashboard designed for control room environments. Aggregates data inputs across active network relays using a modern semantic code structure.</p>
+                    <div class="tags-container">
+                        <span>HTML/CSS</span>
+                        <span>JavaScript</span>
+                        <span>WebSockets</span>
+                    </div>
+                    <a href="#" class="case-study-btn">View Case Study</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="https://picsum.photos/id/3/400/250" alt="Python algorithmic script parsing complex data parameters">
+                <div class="card-body">
+                    <h2>Signal Calibration Script</h2>
+                    <p>Engineered an error-correction data script in Python to eliminate drift variations across real-time electronic sensor readings automatically.</p>
+                    <div class="tags-container">
+                        <span>Python</span>
+                        <span>NumPy</span>
+                        <span>Automation</span>
+                    </div>
+                    <a href="#" class="case-study-btn">View Case Study</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="https://picsum.photos/id/160/400/250" alt="Printed circuit board design schematics layout">
+                <div class="card-body">
+                    <h2>Microcontroller Relay Shield</h2>
+                    <p>Prototyped isolated data-acquisition sensor pathways interface layouts protecting microcontroller frameworks against high electrical feedback loops.</p>
+                    <div class="tags-container">
+                        <span>Instrumentation</span>
+                        <span>PCB Layout</span>
+                    </div>
+                    <a href="#" class="case-study-btn">View Case Study</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Nivedya PS. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="about.html">About Me</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

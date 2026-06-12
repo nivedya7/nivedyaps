@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn more about Nivedya PS, an Instrumentation Engineering student at KTU with skills in SolidWorks, Python, and Web Development.">
+    <title>About Me | Nivedya PS</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --primary-color: #8B1E2E;
+            --secondary-color: #2D3748;
+            --accent-color: #D4AF37;
+            --bg-light: #F7FAFC;
+            --text-main: #1A202C;
+            --text-muted: #4A5568;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+        }
+
+        /* Accessibility Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px;
+            z-index: 1000;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid var(--accent-color);
+        }
+
+        /* Sticky Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a:focus {
+            color: var(--primary-color);
+            background-color: rgba(139, 30, 46, 0.1);
+            outline: 2px dashed var(--primary-color);
+        }
+        .nav-links a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Main Profile Layout */
+        .about-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .profile-section {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            flex-shrink: 0;
+        }
+        .bio-content h1 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        .bio-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        /* Content Blocks using rem units */
+        .info-block {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        .info-block h2 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Skills Tags Design */
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .skills-list li {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Education Layout */
+        .education-list {
+            list-style-position: inside;
+        }
+        .education-item {
+            margin-bottom: 1rem;
+        }
+        .education-item h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+        .education-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Fixed Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.2s;
+            z-index: 99;
+        }
+        .back-to-top:hover, .back-to-top:focus {
+            background-color: var(--primary-color);
+            transform: scale(1.1);
+            outline: 3px solid var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 15px;
+        }
+        .footer-links a {
+            color: #CBD5E0;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .footer-links a:hover, .footer-links a:focus {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Nivedya PS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" class="about-container">
+        
+        <section class="profile-section">
+            <img src="https://picsum.photos/id/64/400/400" alt="Nivedya PS Profile Photo" class="profile-img">
+            <div class="bio-content">
+                <h1>About Me</h1>
+                <p>I am an ambitious Instrumentation Engineering student currently pursuing my studies at APJ Abdul Kalam Technological University (KTU). Driven by a passion for process automation, hardware modeling, and digital design, I explore solutions at the convergence of software control systems and industrial mechanics.</p>
+                <p>My objective is to construct seamless automated ecosystems that translate high-fidelity hardware data into useful operational insights, leveraging clean coding principles alongside thorough physical layouts.</p>
+            </div>
+        </section>
+
+        <section class="info-block">
+            <h2>Technical Core Competencies</h2>
+            <ul class="skills-list">
+                <li>SolidWorks</li>
+                <li>HTML/CSS</li>
+                <li>Python</li>
+                <li>JavaScript</li>
+                <li>Control Systems</li>
+                <li>Sensor Calibration</li>
+            </ul>
+        </section>
+
+        <section class="info-block">
+            <h2>Education History</h2>
+            <ul class="education-list">
+                <li class="education-item">
+                    <h3>B.Tech in Instrumentation Engineering</h3>
+                    <p>APJ Abdul Kalam Technological University (KTU) | 2025 - 2029</p>
+                    <p>Focusing on electronic instrumentation, automatic process controllers, computational logic circuits, and embedded software systems.</p>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Nivedya PS. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="about.html">About Me</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
